@@ -69,6 +69,20 @@ class InternalTechnicianEditDeleteTest extends FeatureTestCase
         $this->assertSame('nuevo@example.com', $row['email']);
     }
 
+    /** El formulario no envía los campos en blanco: un PUT sin teléfono ni correo debe vaciarlos. */
+    public function test_editar_sin_telefono_ni_correo_los_borra(): void
+    {
+        $t = $this->nuevoTecnico();
+
+        $this->withHeaders($this->lider())
+            ->putJson("/api/servicios/internal-technicians/{$t->id}", [
+                'nombre' => $t->nombre, 'especialidad' => $t->especialidad,
+            ])
+            ->assertStatus(200)
+            ->assertJsonPath('telefono', null)
+            ->assertJsonPath('email', null);
+    }
+
     public function test_editar_sin_nombre_retorna_422(): void
     {
         $t = $this->nuevoTecnico();

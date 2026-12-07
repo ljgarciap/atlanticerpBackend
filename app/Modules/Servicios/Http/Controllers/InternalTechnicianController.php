@@ -250,7 +250,8 @@ final class InternalTechnicianController extends Controller
 
         /** @var array{nombre: string, telefono?: ?string, email?: ?string, especialidad: string} $validated */
         $validated = $request->validated();
-        $technician = $this->technicians->update($technician, $validated);
+        // PUT reemplaza el perfil: teléfono o correo omitidos quedan vacíos (el formulario no envía los campos en blanco).
+        $technician = $this->technicians->update($technician, $validated + ['telefono' => null, 'email' => null]);
 
         return response()->json([
             'id'           => $technician->id,
