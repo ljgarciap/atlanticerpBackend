@@ -2,7 +2,7 @@
 
 **Fecha**: 2026-12-10
 **Pedida por**: Luis
-**Estado**: Borrador
+**Estado**: Implementada (2026-12-10), pendiente de mezclar
 **Proyecto**: Atlantic (frontend)
 
 ## Problema
@@ -58,3 +58,10 @@ Ninguna bloqueante.
 
 ## Referencias
 - `src/App.tsx`, `src/lib/returnPath.ts`, `src/components/GuestOnly.tsx`, `src/lib/accessGuards.equivalence.test.ts`, `src/store/unsavedQuoteGuard.ts`
+
+## Resultado (2026-12-10)
+- `react-router-dom` 7.18.7, sin cambios de código de aplicación ni de pruebas existentes.
+- `tsc`, vitest (3018) y `build` en verde; `infra/audit.sh --strict` del frontend: 0 vulnerabilidades.
+- Stack local: humo 24/24, flujos 145/145 y `e2e/flujos/navegacion.spec.ts` (5 casos: enlace directo, tres destinos externos, historial y ruta inexistente).
+- La protección de cotización sin guardar no depende del router (store + `Sidebar` + `beforeunload`); queda cubierta por las pruebas unitarias existentes, no se recorrió en navegador.
+- Revisión (Senior y seguridad) del diff: solo `package.json`, el lock y el e2e nuevo; los redirects siguen pasando por `safeReturnPath`. Sin hallazgos bloqueantes.
